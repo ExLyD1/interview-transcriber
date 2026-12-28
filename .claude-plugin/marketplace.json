@@ -1,0 +1,12 @@
+{
+  "name": "exlyd1",
+  "owner": { "name": "Oleksandr Yakhnii" },
+  "description": "Claude plugins by Oleksandr Yakhnii",
+  "plugins": [
+    {
+      "name": "interview-transcriber",
+      "source": "./",
+      "description": "Transcribe interviews locally on an Apple Silicon Mac and write conclusions with timestamped quotes."
+    }
+  ]
+}

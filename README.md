@@ -16,14 +16,15 @@ The skill then has Claude review the flagged parts and write conclusions in whic
 
 ## Requirements
 
-- Mac with Apple Silicon
+- Mac with Apple Silicon, macOS 15 or newer
 - [uv](https://docs.astral.sh/uv/) and ffmpeg: `brew install uv ffmpeg`
 - About 3 GB of disk space for the speech model, downloaded on first run
 
 ## Install for Claude Code
 
 ```bash
-git clone https://github.com/ExLyD1/interview-transcriber ~/.claude/skills/interview-transcriber
+claude plugin marketplace add ExLyD1/interview-transcriber
+claude plugin install interview-transcriber@exlyd1
 ```
 
 Then ask: *"Transcribe the interviews in ~/Desktop/interviews and write conclusions."*
@@ -31,7 +32,9 @@ Then ask: *"Transcribe the interviews in ~/Desktop/interviews and write conclusi
 ## Use without Claude
 
 ```bash
-uv run scripts/transcribe.py ~/Desktop/interviews
+git clone https://github.com/ExLyD1/interview-transcriber
+cd interview-transcriber
+uv run --locked skills/interview-transcriber/scripts/transcribe.py ~/Desktop/interviews
 ```
 
 | Option | Meaning |
@@ -42,6 +45,12 @@ uv run scripts/transcribe.py ~/Desktop/interviews
 | `--force` | Redo finished files (overwrites manual edits) |
 
 Transcripts are saved in `transcripts/` inside your folder. Your recordings are never changed.
+
+## What it runs and downloads
+
+- `uv` installs `mlx-whisper` and its dependencies from PyPI, at the versions in the lockfile
+- On first run, `mlx-whisper` downloads the speech model from Hugging Face
+- `ffmpeg` reads your recordings; the script writes only to the `transcripts/` folder and a temporary folder
 
 ## Privacy
 

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10,<3.14"
-# dependencies = ["mlx-whisper>=0.4.3"]
+# dependencies = ["mlx-whisper==0.4.3"]
+#
+# [tool.uv]
+# # mlx-whisper lists torch but only needs it to convert models, which this script never does
+# override-dependencies = ["torch ; sys_platform == 'never'"]
 # ///
 """Transcribe a folder of recordings locally on Apple Silicon.
 
-Usage: uv run transcribe.py FOLDER [--only TEXT] [--language uk] [--force]
+Usage: uv run --locked transcribe.py FOLDER [--only TEXT] [--language uk] [--force]
 """
 from __future__ import annotations
 

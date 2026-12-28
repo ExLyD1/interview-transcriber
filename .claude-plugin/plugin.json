@@ -1,0 +1,11 @@
+{
+  "name": "interview-transcriber",
+  "displayName": "Interview Transcriber",
+  "version": "1.0.0",
+  "description": "Transcribe interviews locally on an Apple Silicon Mac, flag invented text, and write conclusions with timestamped quotes.",
+  "author": { "name": "Oleksandr Yakhnii", "url": "https://github.com/ExLyD1" },
+  "homepage": "https://github.com/ExLyD1/interview-transcriber",
+  "repository": "https://github.com/ExLyD1/interview-transcriber",
+  "license": "MIT",
+  "keywords": ["transcription", "interviews", "whisper", "user-research", "apple-silicon"]
+}

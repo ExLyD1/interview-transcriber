@@ -19,7 +19,7 @@ Turn a folder of recordings into checked transcripts and evidence-backed conclus
 Needs an Apple Silicon Mac, `uv` and `ffmpeg` (`brew install uv ffmpeg`; ask before installing). `<skill>` is the folder holding this file.
 
 ```bash
-caffeinate -i uv run <skill>/scripts/transcribe.py "<folder>"
+caffeinate -i uv run --locked <skill>/scripts/transcribe.py "<folder>"
 ```
 
 Finished files are skipped, so run the same command again after adding a recording. Options: `--only TEXT`, `--language CODE`, `--model REPO`, `--force`. Avoid `--force` unless asked, because it overwrites manual corrections.
